@@ -45,7 +45,6 @@ section{padding:72px 16px;max-width:1240px;margin:auto}
     <h1>باقي على عيد ميلاد <b>القمررر</b> 🎂</h1>
     <p>استني معايا… الموقع هيتفتح الساعة ١٢ بالظبط</p>
     <div class="clock"><div><b id="ch">00</b><span>ساعة</span></div><div><b id="cm">00</b><span>دقيقة</span></div><div><b id="cs2">00</b><span>ثانية</span></div></div>
-    <button id="snd">🔊 دوسي هنا عشان تسمعي الصوت</button>
   </div>
   <div id="cdwish">كل سنة وانتي طيبة<br>يا قمر 🎉</div>
   <div id="big"></div>
@@ -302,7 +301,7 @@ function fwLoop(t) {
 
 /* things falling from the ceiling */
 const rain = $("rain"), rc = rain.getContext("2d"), items = ["🎈", "🎉", "💖", "🎁", "⭐", "🎊", "🎂", "💕", "✨"];
-let drops = [], rainOn = true;
+let drops = [], rainOn = true; const bursts = [];
 const fitRain = () => { rain.width = innerWidth; rain.height = innerHeight; };
 fitRain(); addEventListener("resize", fitRain);
 function rainLoop() {
@@ -310,6 +309,9 @@ function rainLoop() {
   if (drops.length < Math.min(45, innerWidth / 18)) drops.push({x: Math.random() * innerWidth, y: -40, s: 22 + Math.random() * 22, v: .8 + Math.random() * 1.8, w: Math.random() * 6.28, e: items[Math.floor(Math.random() * items.length)]});
   rc.clearRect(0, 0, rain.width, rain.height);
   drops = drops.filter(d => { d.y += d.v; d.w += .03; rc.font = d.s + "px serif"; rc.fillText(d.e, d.x + Math.sin(d.w) * 18, d.y); return d.y < innerHeight + 50; });
+  for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.t++; rc.strokeStyle = `rgba(255,211,122,${1 - b.t / 20})`; rc.lineWidth = 3;
+    for (let k = 0; k < 8; k++) { const a = k * .785, r1 = 6 + b.t * 1.6, r2 = r1 + 8; rc.beginPath(); rc.moveTo(b.x + Math.cos(a) * r1, b.y + Math.sin(a) * r1); rc.lineTo(b.x + Math.cos(a) * r2, b.y + Math.sin(a) * r2); rc.stroke(); }
+    if (b.t > 20) bursts.splice(i, 1); }
   requestAnimationFrame(rainLoop);
 }
 rainLoop();
@@ -317,7 +319,16 @@ $("cd").addEventListener("pointerup", e => { /* tap a falling thing to pop it */
   FX(); const hit = drops.findIndex(d => Math.abs(d.x + Math.sin(d.w) * 18 + d.s / 2 - e.clientX) < d.s && Math.abs(d.y - d.s / 2 - e.clientY) < d.s);
   if (hit > -1) { drops.splice(hit, 1); pop(); }
 });
-$("snd").onclick = () => { FX(); beep(660, .15); setTimeout(() => beep(990, .2), 150); $("snd").textContent = "🔊 الصوت شغال"; setTimeout(() => $("snd").style.visibility = "hidden", 1200); };
+/* try sound right away; phones that block it start it on the first touch anywhere */
+FX();
+["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(ev => addEventListener(ev, () => FX(), {capture: true, passive: true}));
+/* automatic pops: a falling balloon bursts on its own every few seconds */
+(function autoPop() {
+  if (!rainOn) return;
+  const vis = drops.filter(d => d.y > 60 && d.y < innerHeight - 60);
+  if (vis.length) { const d = vis[Math.floor(Math.random() * vis.length)]; drops.splice(drops.indexOf(d), 1); bursts.push({x: d.x + Math.sin(d.w) * 18 + d.s / 2, y: d.y - d.s / 2, t: 0}); pop(); }
+  setTimeout(autoPop, 1200 + Math.random() * 2300);
+})();
 
 const p2 = n => String(n).padStart(2, "0");
 let cdTimer;
