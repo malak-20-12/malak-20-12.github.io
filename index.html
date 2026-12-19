@@ -200,6 +200,7 @@ const lock = $("lock");
 for (let i = 0; i < 18; i++) { const h = document.createElement("span"); h.className = "fl"; h.textContent = "♥"; h.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*26}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`; lock.appendChild(h); }
 
 /* music */
+const player = new Audio(); player.loop = true; player.preload = "auto";
 let unlocked = false, ctx, boxTimer, cur = null, curIdx = -1, playing = false;
 const box = [[67,1],[67,1],[69,2],[67,2],[72,2],[71,4],[67,1],[67,1],[69,2],[67,2],[74,2],[72,4],[67,1],[67,1],[79,2],[76,2],[72,2],[71,2],[69,4],[77,1],[77,1],[76,2],[72,2],[74,2],[72,4]];
 function musicBox() {
@@ -211,8 +212,8 @@ function musicBox() {
 function stopAll() { clearTimeout(boxTimer); boxTimer = null; if (ctx) ctx.suspend(); if (cur) cur.pause(); }
 function playIdx(i) {
   const p = PHOTOS[i]; curIdx = i;
-  if (cur) { cur.pause(); cur = null; }
-  if (p.audio) { clearTimeout(boxTimer); ctx && ctx.suspend(); cur = new Audio(p.audio); cur.loop = true; cur.play().catch(() => {}); }
+  if (cur) cur.pause();
+  if (p.audio) { clearTimeout(boxTimer); ctx && ctx.suspend(); player.src = p.audio; cur = player; cur.play().catch(() => {}); }
   else if (!boxTimer || !playing) { ctx && ctx.resume(); if (!boxTimer) musicBox(); }
   playing = true; $("mus").textContent = "❚❚";
   $("now").style.display = "block"; $("now").textContent = "♪ " + p.song;
@@ -223,13 +224,17 @@ $("mus").onclick = () => {
   else { playing = true; $("mus").textContent = "❚❚"; if (cur) cur.play(); else { ctx.resume(); if (!boxTimer) musicBox(); } }
 };
 
+/* phones block sound that starts without a tap: resume on the next tap */
+const kick = () => { if (playing && cur && cur.paused) cur.play().catch(() => {}); };
+["touchend", "pointerup", "keydown"].forEach(ev => addEventListener(ev, kick, true));
+
 /* lock */
 $("f").onsubmit = e => {
   e.preventDefault();
   const v = $("pw").value.replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
   if (PASS.includes(v)) {
     lock.classList.add("gone");
-    if (INTRO.audio) { cur = new Audio(INTRO.audio); cur.loop = true; cur.play().catch(() => {}); playing = true; }
+    if (INTRO.audio) { player.src = INTRO.audio; cur = player; cur.play().catch(() => {}); playing = true; }
     else { try { musicBox(); playing = true; } catch (x) {} }
     $("now").style.display = "block"; $("now").textContent = "♪ " + INTRO.song;
     confetti(); unlocked = true; $("out").style.display = "block";
