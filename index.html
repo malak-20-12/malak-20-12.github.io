@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيد ميلاد ملك</title>
+<meta name="claude:search" content="A password-locked romantic birthday gift website. After entering a date, music plays and the visitor scrolls through a photo gallery with a song and a caption on each photo, spins a wheel of sweet messages, plays small love games and opens a letter. Deep wine-red night look with blush pink, Arabic and English text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0b18;--bg2:#3d1124;--ink:#fff1f4;--soft:#f6b9c8;--rose:#ff5d84;--gold:#ffd37a;--card:#4a1530}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Aref Ruqaa",serif;line-height:1.1;margin:0}
+h2{font-size:clamp(32px,6vw,48px);text-align:center;margin-bottom:8px}
+.en{font-family:"Playfair Display",serif;font-style:italic;direction:ltr;display:block}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:10px 22px;background:var(--rose);color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:72px 16px;max-width:1240px;margin:auto}
+.sub{text-align:center;color:var(--soft);margin:0 auto 32px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#5a1736,var(--bg) 70%);overflow:hidden;transition:opacity .9s,visibility .9s}
+#lock.gone{opacity:0;visibility:hidden}
+.lk{position:relative;text-align:center;padding:24px;width:min(420px,100%)}
+.heart{width:120px;margin:0 auto 18px;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.lk h1{font-size:clamp(34px,8vw,48px)}
+.lk p{color:var(--soft);margin:8px 0 22px}
+#pw{width:100%;font:20px Tajawal;text-align:center;padding:14px;border-radius:16px;border:2px solid #ffffff33;background:#ffffff12;color:var(--ink);letter-spacing:2px}
+#pw::placeholder{color:#ffffff66;letter-spacing:0}
+.lk button{margin-top:14px;width:100%;font-size:19px}
+#err{min-height:26px;color:var(--gold);margin-top:10px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(8px)}50%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+.fl{position:absolute;bottom:-40px;color:var(--rose);opacity:.5;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+</style>
+<div id="lock">
+  <div class="lk">
+    <svg class="heart" viewBox="0 0 100 90"><path d="M50 88 8 46A24 24 0 0 1 50 12a24 24 0 0 1 42 34Z" fill="#ff5d84"/><rect x="38" y="40" width="24" height="20" rx="4" fill="#2a0b18"/><path d="M43 40v-6a7 7 0 0 1 14 0v6" stroke="#2a0b18" stroke-width="4" fill="none"/></svg>
+    <h1>في حاجة مستنياكي جوه</h1>
+    <p>الباسورد هو أحلى يوم في السنة… يوم ميلادك</p>
+    <form id="f"><input id="pw" inputmode="numeric" autocomplete="off" placeholder="يوم / شهر / سنة"><button>افتحي</button></form>
+    <div id="err"></div>
+  </div>
+</div>
+
+<style>
+#hero{min-height:100svh;display:grid;place-items:center;text-align:center;max-width:none;background:radial-gradient(ellipse at top,#6b1c40,var(--bg) 65%);position:relative;overflow:hidden}
+#hero h1{font-size:clamp(46px,11vw,96px);color:#fff}
+#hero h1 b{color:var(--rose);font-weight:700}
+#hero .en{font-size:clamp(20px,4vw,30px);color:var(--gold);margin-top:10px}
+.age{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.age div{background:#ffffff14;border-radius:18px;padding:12px 16px;min-width:84px}
+.age b{display:block;font-size:30px;color:var(--gold)}
+.age span{font-size:13px;color:var(--soft)}
+.hint{margin-top:40px;color:var(--soft);font-size:15px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+#out{position:fixed;top:14px;left:14px;z-index:40;background:#000a;border:1px solid #ffffff33;font-size:15px;padding:8px 18px;display:none}
+#mus{position:fixed;bottom:16px;left:16px;z-index:40;width:52px;height:52px;padding:0;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
+#now{position:fixed;bottom:24px;left:78px;z-index:40;background:#000a;border-radius:999px;padding:6px 14px;font-size:14px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+</style>
+<section id="hero">
+  <div>
+    <h1>كل سنة وانتي طيبة<br>يا <b>ملك</b></h1>
+    <span class="en">Happy birthday to the love of my life</span>
+    <div class="age"><div><b id="y">19</b><span>سنة</span></div><div><b id="d">0</b><span>يوم</span></div><div><b id="h">0</b><span>ساعة</span></div><div><b id="s">0</b><span>ثانية من الحلاوة</span></div></div>
+    <div class="hint">انزلي تحت ↓</div>
+  </div>
+</section>
+<button id="out">تسجيل خروج</button>
+<button id="mus" aria-label="تشغيل / إيقاف الموسيقى">❚❚</button>
+<div id="now"></div>
+
+<style>
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ph{flex:0 0 min(340px,82vw);scroll-snap-align:center;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #0007}
+.ph .im{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#7a2347,#3a0f24);font:28px "Aref Ruqaa";color:#ffffff66}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .tx{padding:16px 18px 20px}
+.ph p{margin:0 0 4px;font-size:18px}
+.ph .en{color:var(--gold);font-size:15px}
+.song{display:flex;align-items:center;gap:10px;margin-top:12px;background:#0003;border-radius:999px;padding:4px 4px 4px 14px;font-size:14px;color:var(--soft)}
+.song button{min-height:38px;width:38px;padding:0;flex:none}
+.nav{display:flex;justify-content:center;gap:12px}
+.nav button{background:#ffffff1c}
+.demo{text-align:center;font-size:13px;color:#ffffff70;margin-top:10px}
+</style>
+<section id="pics">
+  <h2>حكايتنا في صور</h2>
+  <p class="sub">كل صورة ليها أغنية… اسحبي وهي هتشتغل لوحدها</p>
+  <div class="gal" id="gal"></div>
+  <div class="nav"><button id="nx" aria-label="التالي">→</button><button id="pv" aria-label="السابق">←</button></div>
+  <div class="demo" id="demo">الصور والأغاني دي مؤقتة لحد ما نحط الحقيقية</div>
+</section>
+
+<style>
+.wh{display:grid;place-items:center;gap:20px}
+.wbox{position:relative;width:min(360px,88vw);aspect-ratio:1}
+#wc{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px var(--gold),0 20px 50px #0008;transition:transform 4.5s cubic-bezier(.17,.67,.12,1)}
+.pin{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border:16px solid transparent;border-top:28px solid #fff;filter:drop-shadow(0 3px 4px #0008)}
+.ctr{position:absolute;inset:40%;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--rose);font-size:26px}
+#wr{min-height:70px;text-align:center;font-size:22px;font-family:"Aref Ruqaa";color:var(--gold);max-width:30ch}
+</style>
+<section id="wheel">
+  <h2>عجلة الدلع</h2>
+  <p class="sub">لفّي وشوفي نصيبك النهارده… كل لفة حاجة جديدة</p>
+  <div class="wh">
+    <div class="wbox"><canvas id="wc" width="600" height="600"></canvas><div class="pin"></div><div class="ctr">♥</div></div>
+    <button id="spin">لفّي العجلة</button>
+    <div id="wr"></div>
+  </div>
+</section>
+
+<style>
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.g{background:var(--bg2);border-radius:24px;padding:22px;text-align:center}
+.g h3{font:28px "Aref Ruqaa";margin:0 0 6px;color:var(--rose)}
+.g .m{color:var(--soft);min-height:28px;margin:8px 0}
+#pz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(270px,100%);aspect-ratio:3/4;margin:10px auto;border-radius:14px;overflow:hidden}
+#pz button{border-radius:0;padding:0;min-height:0;background-image:url(p6.jpg);background-size:300% 300%;transition:outline .1s}
+#pz button.sel{outline:4px solid var(--gold);outline-offset:-4px}
+#pz.won{gap:0}
+#field{position:relative;height:280px;border-radius:18px;background:#0004;overflow:hidden;margin:10px 0;touch-action:manipulation}
+#field i{position:absolute;font-style:normal;font-size:34px;color:var(--rose);cursor:pointer;user-select:none;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-50px)}to{transform:translateY(330px)}}
+.qa{position:relative;height:200px}
+.qa button{position:absolute;transition:left .2s,top .2s}
+#yes{left:calc(50% + 10px);top:40%}
+#no{right:calc(50% + 10px);top:40%;background:#ffffff22}
+</style>
+<section id="play">
+  <h2>نلعب شوية؟</h2>
+  <p class="sub">ثلاث ألعاب صغيرة عاملهم مخصوص علشانك</p>
+  <div class="games">
+    <div class="g"><h3>رجّعي صورتك</h3><div class="m" id="mm">دوسي على قطعتين يبدّلوا مكانهم</div><div id="pz"></div><button id="mr">لخبطيها تاني</button></div>
+    <div class="g"><h3>لمّي القلوب</h3><div class="m" id="cm">عندك 20 ثانية… لمّي أكبر عدد</div><div id="field"></div><button id="cs">ابدأي</button></div>
+    <div class="g"><h3>سؤال مهم جدًا</h3><div class="m" id="qm">بتحبيني؟</div><div class="qa"><button id="yes">أيوه طبعًا</button><button id="no">لأ</button></div></div>
+  </div>
+</section>
+
+<style>
+#letter{text-align:center}
+.env{width:min(380px,90vw);margin:auto;cursor:pointer;background:none;padding:0;border-radius:0;min-height:0}
+.env svg{width:100%;display:block}
+.paper{display:none;background:#fff6f0;color:#3a0f24;border-radius:20px;padding:30px 26px;max-width:620px;margin:20px auto 0;text-align:start;line-height:2;box-shadow:0 20px 50px #0008;animation:pop .6s}
+.paper.on{display:block}
+.paper h3{font:34px "Aref Ruqaa";margin:0 0 10px;color:#b3214d}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.95)}}
+footer{text-align:center;padding:40px 16px 90px;color:var(--soft);font-size:15px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+<section id="letter">
+  <h2>جواب ليكي</h2>
+  <p class="sub">دوسي على الظرف</p>
+  <button class="env" id="env" aria-label="افتحي الجواب"><svg viewBox="0 0 200 130"><rect width="200" height="130" rx="10" fill="#f6b9c8"/><path d="M0 10 100 80 200 10" fill="none" stroke="#c94a6e" stroke-width="5"/><path d="M100 72 86 58a9 9 0 0 1 14-11 9 9 0 0 1 14 11Z" fill="#b3214d"/></svg></button>
+  <div class="paper" id="paper"><h3>ملك…</h3><div id="lt"></div></div>
+</section>
+<style>
+#more{text-align:center;padding-bottom:20px}
+#more .box{background:var(--bg2);border:2px dashed var(--rose);border-radius:24px;padding:30px 22px;max-width:620px;margin:auto}
+#more p{font:clamp(22px,4.5vw,30px)/1.6 "Aref Ruqaa",serif;margin:0}
+#more .gift{font-size:40px;display:block;margin-bottom:8px;animation:beat 1.6s infinite}
+</style>
+<section id="more">
+  <div class="box">
+    <span class="gift">🎁</span>
+    <p>دي طبعًا حاجة بسيطة ليكي… انتي مقامك أكبر من كدا<br>لسه انتظري المفاجأة التانية 😂♥️</p>
+  </div>
+</section>
+<footer>معمول بكل حب، علشانك انتي بس ♥</footer>
+<canvas id="cf"></canvas>
+
+<script>
+{
+/* ===== الإعدادات: غيّر هنا ===== */
+const BIRTH = new Date(2007, 11, 20);
+const PASS = ["20122007", "201207", "20071220"];
+const INTRO = {song:"ما صدقت اتقابلنا", audio:"intro.mp3"}; /* ضع اسم ملف mp3 هنا مثلا "intro.mp3" */
+const PHOTOS = [
+  {img:"p1.jpg", ar:"مهما الأيام تتغير ومهما الدنيا تلف… أنا هنا، جنبك، تملي", en:"Through every season, I'm right here. Always.", song:"تملي معاك", audio:"s1.mp3"},
+  {img:"p2.jpg", ar:"بيسألوني إيه أحلى حاجة فيكي؟ ومش بعرف أختار… كلك على بعضك", en:"My favorite thing about you? All of you.", song:"أحلى حاجة فيكي", audio:"s2.mp3"},
+  {img:"p3.jpg", ar:"كلمة واحدة منك بتصلّح يوم بحاله، وضحكة منك بتصلّح عمر", en:"One word from you, and my whole day is fixed.", song:"كلمة", audio:"s3.mp3"},
+  {img:"p4.jpg", ar:"اللي جوايا ليكي مالوش أول من آخر، ومهما أقول مش هيكفي", en:"There aren't enough words for what I feel.", song:"مشاعر", audio:"s4.mp3"},
+  {img:"p5.jpg", ar:"يا نور عيني… شوفتك بتنوّر أي مكان تدخليه", en:"You light up every room, and every part of me.", song:"نور العين", audio:"s5.mp3"},
+  {img:"p6.jpg", ar:"ملاك… واسمك على مسمّى، وقلبك أحلى من اسمك", en:"An angel by name, and even more by heart.", song:"حبيبتي ملاك", audio:"s6.mp3"}
+];
+const WHEEL = ["بوسة على الخد","حضن طويل جدًا","انتي أحلى بنت في الدنيا","يوم كامل أوامرك مُجابة","خروجة على حسابي","شوكولاتة من اختيارك","بحبك قد السما","أنا بتاعك للأبد","أغنية أغنيهالك بصوتي الوحش","مكالمة لحد الصبح","يا قمر يا عسل يا سكر","You're my forever"];
+const LETTER = `النهارده مش يوم عادي… النهارده اليوم اللي ربنا بعتلي فيه أحلى هدية في حياتي من 19 سنة، من قبل ما أعرفك حتى.<br><br>عايز أقولك إني ممتن لكل لحظة معاكي، لكل ضحكة، ولكل مرة طبطبتي عليا من غير ما تحسّي. انتي مش بس حبيبتي، انتي أماني.<br><br>كل سنة وانتي طيبة، وكل سنة وانتي معايا، وكل سنة وأنا جنبك.<br><br><span class="en">Happy birthday, my love. Here's to forever.</span><br>— بحبك`;
+/* ================================= */
+
+const $ = i => document.getElementById(i);
+const lock = $("lock");
+for (let i = 0; i < 18; i++) { const h = document.createElement("span"); h.className = "fl"; h.textContent = "♥"; h.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*26}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`; lock.appendChild(h); }
+
+/* music */
+let unlocked = false, ctx, boxTimer, cur = null, curIdx = -1, playing = false;
+const box = [[67,1],[67,1],[69,2],[67,2],[72,2],[71,4],[67,1],[67,1],[69,2],[67,2],[74,2],[72,4],[67,1],[67,1],[79,2],[76,2],[72,2],[71,2],[69,4],[77,1],[77,1],[76,2],[72,2],[74,2],[72,4]];
+function musicBox() {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+  let t = ctx.currentTime + .1;
+  box.forEach(([n, d]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.value = 440 * 2 ** ((n - 69) / 12); g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + d * .32 + .5); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d * .32 + .6); t += d * .3; });
+  boxTimer = setTimeout(musicBox, (t - ctx.currentTime + 1.2) * 1000);
+}
+function stopAll() { clearTimeout(boxTimer); boxTimer = null; if (ctx) ctx.suspend(); if (cur) cur.pause(); }
+function playIdx(i) {
+  const p = PHOTOS[i]; curIdx = i;
+  if (cur) { cur.pause(); cur = null; }
+  if (p.audio) { clearTimeout(boxTimer); ctx && ctx.suspend(); cur = new Audio(p.audio); cur.loop = true; cur.play().catch(() => {}); }
+  else if (!boxTimer || !playing) { ctx && ctx.resume(); if (!boxTimer) musicBox(); }
+  playing = true; $("mus").textContent = "❚❚";
+  $("now").style.display = "block"; $("now").textContent = "♪ " + p.song;
+  document.querySelectorAll(".song button").forEach((b, k) => b.textContent = k === i ? "❚❚" : "▶");
+}
+$("mus").onclick = () => {
+  if (playing) { stopAll(); playing = false; $("mus").textContent = "▶"; }
+  else { playing = true; $("mus").textContent = "❚❚"; if (cur) cur.play(); else { ctx.resume(); if (!boxTimer) musicBox(); } }
+};
+
+/* lock */
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const v = $("pw").value.replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+  if (PASS.includes(v)) {
+    lock.classList.add("gone");
+    if (INTRO.audio) { cur = new Audio(INTRO.audio); cur.loop = true; cur.play().catch(() => {}); playing = true; }
+    else { try { musicBox(); playing = true; } catch (x) {} }
+    $("now").style.display = "block"; $("now").textContent = "♪ " + INTRO.song;
+    confetti(); unlocked = true; $("out").style.display = "block";
+  } else {
+    const l = document.querySelector(".lk"); l.classList.remove("shake"); void l.offsetWidth; l.classList.add("shake");
+    $("err").textContent = ["لأ يا قلبي، فكّري تاني", "تاريخ ميلادك يا ملك!", "يوم/شهر/سنة… انتي عارفاه"][Math.floor(Math.random()*3)];
+  }
+};
+
+$("out").onclick = () => {
+  stopAll(); cur = null; curIdx = -1; playing = false; unlocked = false;
+  $("mus").textContent = "❚❚"; $("now").style.display = "none"; $("out").style.display = "none";
+  document.querySelectorAll(".song button").forEach(b => b.textContent = "▶");
+  $("pw").value = ""; $("err").textContent = ""; $("paper").classList.remove("on"); $("env").style.display = "";
+  gal.scrollTo({left: 0}); scrollTo({top: 0}); lock.classList.remove("gone"); $("pw").focus();
+};
+
+/* age */
+function tick() {
+  const n = new Date(); let y = n.getFullYear() - 2007; if (n < new Date(n.getFullYear(), 11, 20)) y--;
+  const ms = n - BIRTH; $("y").textContent = y; $("d").textContent = Math.floor(ms / 864e5).toLocaleString("ar-EG");
+  $("h").textContent = Math.floor(ms / 36e5).toLocaleString("ar-EG"); $("s").textContent = Math.floor(ms / 1e3).toLocaleString("ar-EG");
+}
+tick(); setInterval(tick, 1000);
+
+/* gallery */
+const gal = $("gal");
+if (PHOTOS.some(p => p.img)) $("demo").remove();
+gal.innerHTML = PHOTOS.map((p, i) => `<article class="ph" data-i="${i}"><div class="im">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : "صورة " + (i + 1)}</div><div class="tx"><p>${p.ar}</p><span class="en">${p.en}</span><div class="song"><button aria-label="شغّلي الأغنية">▶</button><span>${p.song}</span></div></div></article>`).join("");
+gal.querySelectorAll(".song button").forEach((b, i) => b.onclick = () => { if (curIdx === i && playing) { $("mus").click(); b.textContent = "▶"; } else playIdx(i); });
+const io = new IntersectionObserver(es => es.forEach(e => { const i = +e.target.dataset.i; if (e.isIntersecting && e.intersectionRatio > .7 && playing && i !== curIdx && unlocked) playIdx(i); }), {root: gal, threshold: [.7]});
+const secIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) gal.querySelectorAll(".ph").forEach(c => io.observe(c)); else gal.querySelectorAll(".ph").forEach(c => io.unobserve(c)); }), {threshold: .4});
+secIo.observe($("pics"));
+const step = d => gal.scrollBy({left: d * (gal.querySelector(".ph").offsetWidth + 18), behavior: "smooth"});
+$("nx").onclick = () => step(-1); $("pv").onclick = () => step(1);
+addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+
+/* wheel */
+const wc = $("wc"), w = wc.getContext("2d"), N = WHEEL.length, A = 2 * Math.PI / N;
+const cols = ["#ff5d84", "#7a1f45", "#ffd37a", "#b3214d", "#f6b9c8", "#4a1530"];
+WHEEL.forEach((t, i) => {
+  w.beginPath(); w.moveTo(300, 300); w.arc(300, 300, 300, i * A - Math.PI / 2, (i + 1) * A - Math.PI / 2); w.fillStyle = cols[i % 6]; w.fill();
+  w.save(); w.translate(300, 300); w.rotate(i * A + A / 2 - Math.PI / 2); w.textAlign = "right"; w.fillStyle = [2, 4].includes(i % 6) ? "#3a0f24" : "#fff"; w.font = "bold 24px Tajawal";
+  const s = t.length > 16 ? t.slice(0, 15) + "…" : t; w.fillText(s, 280, 8); w.restore();
+});
+let rot = 0, busy = false;
+$("spin").onclick = () => {
+  if (busy) return; busy = true; $("wr").textContent = "";
+  const k = Math.floor(Math.random() * N); rot += 360 * 5 + (360 - (k * 360 / N + 180 / N)) - (rot % 360);
+  wc.style.transform = `rotate(${rot}deg)`;
+  setTimeout(() => { $("wr").textContent = WHEEL[k]; busy = false; confetti(40); }, 4600);
+};
+
+/* photo puzzle */
+let order, sel = null, moves = 0;
+const pos = k => `${(k % 3) * 50}% ${Math.floor(k / 3) * 50}%`;
+function drawPz() {
+  $("pz").innerHTML = order.map((k, i) => `<button data-i="${i}" aria-label="قطعة ${i + 1}" style="background-position:${pos(k)}"></button>`).join("");
+  $("pz").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i; if ($("pz").classList.contains("won")) return;
+    if (sel === null) { sel = i; b.classList.add("sel"); return; }
+    [order[sel], order[i]] = [order[i], order[sel]]; sel = null; moves++; drawPz();
+    if (order.every((k, j) => k === j)) { $("pz").classList.add("won"); $("mm").textContent = `رجّعتيها في ${moves} حركة… أحلى صورة لأحلى بنت`; confetti(70); }
+  });
+}
+function pz() { do order = [...Array(9).keys()].sort(() => Math.random() - .5); while (order.every((k, j) => k === j)); sel = null; moves = 0; $("pz").classList.remove("won"); $("mm").textContent = "دوسي على قطعتين يبدّلوا مكانهم"; drawPz(); }
+pz(); $("mr").onclick = pz;
+
+/* catch */
+let score, gt, spawn;
+$("cs").onclick = () => {
+  const f = $("field"); f.innerHTML = ""; score = 0; let left = 20; $("cs").disabled = true; $("cm").textContent = "20 ثانية — 0 قلب";
+  spawn = setInterval(() => { const h = document.createElement("i"); h.textContent = Math.random() < .15 ? "💛" : "♥"; h.style.left = Math.random() * (f.clientWidth - 40) + "px"; h.style.animationDuration = 1.6 + Math.random() * 1.6 + "s";
+    h.onpointerdown = () => { score += h.textContent === "♥" ? 1 : 3; h.remove(); $("cm").textContent = `${left} ثانية — ${score} قلب`; }; h.onanimationend = () => h.remove(); f.appendChild(h); }, 420);
+  gt = setInterval(() => { left--; $("cm").textContent = `${left} ثانية — ${score} قلب`;
+    if (!left) { clearInterval(gt); clearInterval(spawn); f.innerHTML = ""; $("cs").disabled = false;
+      $("cm").textContent = `لمّيتي ${score} قلب… بس قلبي أنا معاكي من زمان`; confetti(50); } }, 1000);
+};
+
+/* question */
+const no = $("no"), qa = no.parentElement; let tries = 0;
+const run = e => { e.preventDefault(); tries++; no.style.right = "auto"; no.style.left = Math.random() * (qa.clientWidth - no.offsetWidth) + "px"; no.style.top = Math.random() * (qa.clientHeight - no.offsetHeight) + "px";
+  no.textContent = ["لأ", "متأكدة؟", "فكري تاني", "مش هتعرفي تدوسي", "يلا دوسي أيوه"][Math.min(tries, 4)]; };
+no.addEventListener("pointerenter", run); no.addEventListener("pointerdown", run);
+$("yes").onclick = () => { $("qm").textContent = "كنت عارف ♥ وأنا بحبك أكتر"; confetti(80); };
+
+/* letter */
+$("lt").innerHTML = LETTER;
+$("env").onclick = () => { $("paper").classList.add("on"); $("env").style.display = "none"; confetti(60); };
+
+/* confetti hearts */
+function confetti(n = 120) {
+  const c = $("cf"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const ps = Array.from({length: n}, () => ({x: innerWidth / 2, y: innerHeight * .6, vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 4, s: 10 + Math.random() * 16, c: ["#ff5d84", "#ffd37a", "#fff", "#f6b9c8"][Math.floor(Math.random() * 4)]}));
+  let f = 0; (function loop() { x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .4; x.fillStyle = p.c; x.font = p.s + "px serif"; x.fillText("♥", p.x, p.y); });
+    if (++f < 110) requestAnimationFrame(loop); else x.clearRect(0, 0, c.width, c.height); })();
+}
+}
+</script>
+</body>
+</html>
